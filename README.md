@@ -169,9 +169,7 @@ The largest coefficients belong to the count features `C11` and `C14`, which are
 
 Before modeling, `01_business_understanding_eda_cleaning.ipynb` tests whether the patterns I saw in the charts could be chance.
 
-**Amount.** The typical amount is about the same for fraud and legitimate transactions (median \$75.00 against \$68.50). The shape of the distribution does differ. Fraud is about 2.5 times as likely to be a tiny charge under \$10 (2.7% against 1.1%). So amount alone is not a fraud rule, but very small amounts are a useful signal.
-
-**Categories.** Chi-square tests find that every categorical variable I tested is linked to fraud (p far below 0.001). With 590k rows almost any difference is significant, so I also looked at effect size (Cramér's V). It is weak for all of them, between about 0.03 and 0.17. No single variable is enough on its own, which is the reason for using models that combine many variables.
+A chi-square test of independence finds that every categorical variable I tested is linked to fraud (p far below 0.001). With 590k rows almost any difference is significant, so the test shows the patterns are not chance but not how large they are. The fraud rates in the charts show the size of the differences. No single variable is enough on its own, which is the reason for using models that combine many variables.
 
 ## Approach
 
